@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض المواد الكهربائية والإلكترونية</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #18bc9c;
+            --accent-color: #e74c3c;
+            --bg-color: #f5f6fa;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+        }
+
+        /* تنسيق الهيدر المطور ليصبح الشعار في المنتصف */
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* حاوية الشعار في المنتصف */
+        .header-logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .header-logo-container img {
+            max-height: 90px; /* يمكنك التحكم في ارتفاع الشعار من هنا */
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-title {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .header-action {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            min-width: 200px;
+        }
+
+        /* شاشات الهواتف: ترتيب عمودي لتناسق الشعار في الوسط */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-action {
+                justify-content: center;
+            }
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-top: 0;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="file"] {
+            padding: 7px;
+            background: #f9f9f9;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover { opacity: 0.9; }
+
+        .admin-only {
+            display: none; 
+        }
+
+        .login-bar {
+            background: #e1e8ed;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--bg-color);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .stat-card.profit { color: #27ae60; }
+        .stat-card.cost { color: #c0392b; }
+
+        .search-box {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #e1e8ed;
+        }
+
+        .products-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .product-item {
+            background: #fff;
+            border: 1px solid #e1e8ed;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .product-item img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 6px;
+            background-color: #eaeaea;
+            margin-bottom: 10px;
+        }
+
+        .product-item h3 {
+            margin: 8px 0;
+            font-size: 18px;
+            color: var(--text-color);
+        }
+
+        .product-code-display {
+            background-color: #edf2f7;
+            color: #4a5568;
+            font-size: 13px;
+            padding: 4px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            border: 1px dashed #cbd5e0;
+        }
+
+        .price-tag {
+            font-size: 20px;
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .client-details {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .admin-details {
+            background: #fff3cd;
+            border: 1px dashed #ffc107;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .admin-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--accent-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-title">
+            <h1>محل مهندس دشتى شيرواني</h1>
+            <p>للبيع مواد الكهربائيات واشرف  وتصميم </p>
+        </div>
+        
+        <div class="header-logo-container">
+            <img src="file:///C:/Users/Eng-Dashty/Desktop/logo.png" alt="شعار المعرض" onerror="this.style.display='none'; console.log('تنبيه: يرجى التأكد من اسم ملف الصورة وامتداده على سطح المكتب الخاص بك لتظهر بشكل صحيح');">
+        </div>
+        
+        <div class="header-action">
+            <a href="https://wa.me/20123456789" target="_blank" class="whatsapp-btn">
+                💬 اطلب عبر الواتساب: +96407504486941
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="login-bar">
+            <div id="lockStatus">🔒 وضع العرض (العميل)</div>
+            <div id="loginForm">
+                <input type="password" id="passwordInput" placeholder="كلمة مرور الإدارة" style="width: auto; display: inline-block; padding: 5px 10px;">
+                <button onclick="unlockAdmin()" style="padding: 5px 15px;">دخول</button>
+            </div>
+            <button id="logoutBtn" onclick="lockAdmin()" style="background-color: var(--accent-color); padding: 5px 15px; display: none;">قفل وخروج الإدارة 🔒</button>
+        </div>
+
+        <div class="main-layout admin-only" id="adminPanel" style="margin-bottom: 30px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                
+                <div class="card">
+                    <h2>➕ إضافة مادة جديدة للمخزن</h2>
+                    <form id="productForm">
+                        <div class="form-group">
+                            <label>كود المادة (Barcode)</label>
+                            <input type="text" id="prodCode" placeholder="امسح الباركود" required>
+                        </div>
+                        <div class="form-group">
+                            <label>اسم المادة</label>
+                            <input type="text" id="prodName" placeholder="مثال: ترانزستور عالي الطاقة" required>
+                        </div>
+                        <div class="form-group">
+                            <label>صورة المنتج (اختر ملف من جهازك)</label>
+                            <input type="file" id="prodImgFile" accept="image/*" required>
+                        </div>
+                        <div class="form-group">
+                            <label>سعر الشراء (التكلفة الداخلي)</label>
+                            <input type="number" id="prodCost" placeholder="لن يراها العميل" required>
+                        </div>
+                        <div class="form-group">
+                            <label>سعر البيع (الظاهر للعميل)</label>
+                            <input type="number" id="prodPrice" placeholder="السعر العلني" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الكمية المتاحة</label>
+                            <input type="number" id="prodQty" placeholder="العدد" required>
+                        </div>
+                        <button type="button" onclick="processAndAddProduct()" style="width: 100%;">حفظ المادة فوراً</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>📊 بورد شيت الحسابات (سري)</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div>إجمالي القطع</div>
+                            <div id="totalItems">0</div>
+                        </div>
+                        <div class="stat-card cost">
+                            <div>رأس المال (المشتريات)</div>
+                            <div id="totalCost">0.00</div>
+                        </div>
+                        <div class="stat-card profit">
+                            <div>الأرباح الصافية المتوقعة</div>
+                            <div id="totalProfit">0.00</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <hr style="margin: 30px 0;">
+        </div>
+
+        <div class="card">
+            <h2>📦 المواد المتوفرة في المخزن</h2>
+            
+            <div class="search-box">
+                <label for="searchInput" style="margin-bottom: 8px; color: var(--primary-color);">🔍 ابحث عن مادة (اكتب كود المنتج أو امسحه بالباركود):</label>
+                <input type="text" id="searchInput" oninput="updateDisplay()" placeholder="ابتدئ بكتابة الكود هنا للبحث الفوري...">
+            </div>
+
+            <div class="products-gallery" id="productsGallery"></div>
+        </div>
+
+    </div>
+
+    <script>
+        let inventory = JSON.parse(localStorage.getItem('electrical_shop_db')) || [
+            {code: "101", name: "لوحة تحكم ذكية Arduino Uno", cost: 40, price: 65, qty: 20, img: "https://images.unsplash.com/photo-1608564697171-2dc611523b69?w=400"},
+            {code: "102", name: "محول طاقة إلكتروني 12 فولت", cost: 15, price: 25, qty: 8, img: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=400"}
+        ];
+
+        const ADMIN_PASSWORD = "DA1981"; 
+        let isAdminLoggedIn = false;  
+
+        function saveToLocalStorage() {
+            localStorage.setItem('electrical_shop_db', JSON.stringify(inventory));
+        }
+
+        // إبقاء المتصفحات قادرة على جلب ملفات الـ Localhost بسلاسة
+        function unlockAdmin() {
+            const pass = document.getElementById('passwordInput').value;
+            if(pass === ADMIN_PASSWORD) {
+                isAdminLoggedIn = true;
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+                document.getElementById('lockStatus').innerText = "🔓 وضع الإدارة النشط (مفتوح)";
+                document.getElementById('lockStatus').style.color = "#27ae60";
+                
+                const adminElements = document.querySelectorAll('.admin-only');
+                adminElements.forEach(el => el.style.display = 'block');
+                
+                updateDisplay();
+                document.getElementById('passwordInput').value = '';
+            } else {
+                alert("كلمة المرور خاطئة!");
+            }
+        }
+
+        function lockAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('loginForm').style.display = 'inline-block';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('lockStatus').innerText = "🔒 وضع العرض (العميل)";
+            document.getElementById('lockStatus').style.color = "inherit";
+
+            const adminElements = document.querySelectorAll('.admin-only');
+            adminElements.forEach(el => el.style.display = 'none');
+
+            updateDisplay();
+        }
+
+        function processAndAddProduct() {
+            const code = document.getElementById('prodCode').value.trim();
+            const name = document.getElementById('prodName').value;
+            const cost = parseFloat(document.getElementById('prodCost').value);
+            const price = parseFloat(document.getElementById('prodPrice').value);
+            const qty = parseInt(document.getElementById('prodQty').value);
+            const fileInput = document.getElementById('prodImgFile');
+
+            if(!code || !name || isNaN(cost) || isNaN(price) || isNaN(qty)) {
+                alert("يرجى تعبئة كافة الحقول المطلوبة");
+                return;
+            }
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const localImgUrl = e.target.result;
+                    
+                    const existing = inventory.find(p => p.code === code);
+                    if(existing) {
+                        existing.qty += qty;
+                        alert("الكود مسجل مسبقاً، تم زيادة الكمية المتوفرة.");
+                    } else {
+                        inventory.push({code, name, cost, price, qty, img: localImgUrl});
+                        alert("تم رفع الصورة وإضافة المادة بنجاح.");
+                    }
+
+                    saveToLocalStorage();
+                    document.getElementById('productForm').reset();
+                    updateDisplay();
+                }
+                
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                alert("يرجى اختيار ملف صورة للمنتج من جهازك");
+            }
+        }
+
+        function deleteProduct(code) {
+            if(confirm("هل تريد بالتأكيد حذف هذه المادة نهائياً؟")) {
+                inventory = inventory.filter(p => p.code !== code);
+                saveToLocalStorage();
+                updateDisplay();
+            }
+        }
+
+        function updateDisplay() {
+            const gallery = document.getElementById('productsGallery');
+            gallery.innerHTML = '';
+
+            const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+
+            let totalItems = 0;
+            let totalCost = 0;
+            let totalProfit = 0;
+
+            inventory.forEach(prod => {
+                totalItems += prod.qty;
+                totalCost += (prod.cost * prod.qty);
+                totalProfit += ((prod.price - prod.cost) * prod.qty);
+
+                if (prod.code.toLowerCase().includes(searchQuery) || prod.name.toLowerCase().includes(searchQuery)) {
+                    
+                    let cardHtml = `
+                        <div class="product-item">
+                            <div>
+                                ${isAdminLoggedIn ? `<span class="admin-badge">لوحة التحكم</span>` : ''}
+                                <img src="${prod.img}" alt="${prod.name}">
+                                <div class="product-code-display">رقم الكود: ${prod.code}</div>
+                                <h3>${prod.name}</h3>
+                                <div class="price-tag">${prod.price.toFixed(2)} $</div>
+                                <div class="client-details">📦 الحالة: متوفر بالمخزن</div>
+                            </div>
+                    `;
+
+                    if(isAdminLoggedIn) {
+                        cardHtml += `
+                            <div class="admin-details">
+                                ⚙️ <b>بيانات الإدارة السرية:</b><br>
+                                سعر الشراء الحالي: ${prod.cost.toFixed(2)} $<br>
+                                الكمية بالمخازن: ${prod.qty} قطعة<br>
+                                ربح القطعة: ${(prod.price - prod.cost).toFixed(2)} $
+                            </div>
+                            <button onclick="deleteProduct('${prod.code}')" style="background-color:var(--accent-color); padding: 5px; font-size:11px; margin-top:10px; width:100%;">حذف المادة ✖</button>
+                        `;
+                    }
+
+                    cardHtml += `</div>`;
+                    gallery.innerHTML += cardHtml;
+                }
+            });
+
+            document.getElementById('totalItems').innerText = totalItems;
+            document.getElementById('totalCost').innerText = totalCost.toFixed(2) + " $";
+            document.getElementById('totalProfit').innerText = totalProfit.toFixed(2) + " $";
+        }
+
+        updateDisplay();
+    </script>
+</body>
+</html>
